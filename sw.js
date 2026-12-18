@@ -1,7 +1,7 @@
 /* Service worker : coquille de l'appli en cache pour un usage 100 % hors ligne.
    Les tuiles de carte ne passent PAS par ici : elles sont stockées dans IndexedDB par l'appli. */
 const CACHE = 'caroroute-shell-v2';
-const SHELL = ['./', 'index.html', 'app.js', 'styles.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'empty.jpg'];
+const SHELL = ['./', 'index.html', 'app.js', 'styles.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'empty.jpg', 'photo.jpg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
